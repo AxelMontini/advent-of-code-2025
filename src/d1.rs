@@ -23,14 +23,6 @@ pub fn run(input: &str) -> anyhow::Result<Vec<u64>> {
                     (-v.0 - curr_dial + 100) / 100 - (curr_dial == 0) as i32
                 };
 
-                println!(
-                    "Dial {}\tMove {}{}:\t{} times",
-                    curr_dial,
-                    if v.0 >= 0 { "R" } else { "L" },
-                    v.0.abs(),
-                    add2
-                );
-
                 let count1 = count1 + add1;
                 let count2 = count2 + add2;
                 (next_dial, count1, count2)
@@ -59,8 +51,6 @@ impl FromStr for Turn {
 
 #[cfg(test)]
 mod tests {
-    use std::fs;
-
     #[test]
     fn sample() {
         let content = include_str!("../inputs/d1.test.txt");

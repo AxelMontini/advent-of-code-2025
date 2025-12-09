@@ -5,11 +5,7 @@ pub fn run(input: &str) -> anyhow::Result<Vec<u64>> {
     let banks: Vec<Vec<u8>> = input.lines().map(parse_bank).collect::<Result<_, _>>()?;
 
     let part1: u64 = banks.iter().map(|b| max_joltage_of_bank_part1(&b)).sum();
-    let part2: u64 = banks
-        .iter()
-        .map(|b| max_joltage_of_bank_part2(&b))
-        .inspect(|b| println!("Bank: {b}"))
-        .sum();
+    let part2: u64 = banks.iter().map(|b| max_joltage_of_bank_part2(&b)).sum();
     Ok(vec![part1, part2])
 }
 

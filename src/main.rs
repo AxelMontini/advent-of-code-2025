@@ -1,11 +1,8 @@
 use std::{fs, path::PathBuf};
 
+use advent_of_code_2025::DAYS;
 use anyhow::{Context, bail};
 use clap::{Args, Parser};
-
-mod d1;
-mod d2;
-mod d3;
 
 #[derive(Parser)]
 #[command(about)]
@@ -29,10 +26,8 @@ struct InputArgs {
 fn main() -> anyhow::Result<()> {
     let Cli { day, input_args } = Cli::parse();
 
-    let days = [d1::run, d2::run, d3::run];
-
-    if day < 1 || day > days.len() {
-        bail!("Day must be between 1 and {}", days.len());
+    if day < 1 || day > DAYS.len() {
+        bail!("Day must be between 1 and {}", DAYS.len());
     }
 
     let input = match (input_args.input_path, input_args.session_cookie) {
@@ -55,7 +50,7 @@ fn main() -> anyhow::Result<()> {
         (_, _) => unreachable!("input args are mutually exclusive"),
     };
 
-    let day_fn = days.get(day - 1).unwrap();
+    let day_fn = DAYS.get(day - 1).unwrap();
 
     println!("Running...");
 
