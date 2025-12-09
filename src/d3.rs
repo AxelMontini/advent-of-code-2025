@@ -4,8 +4,8 @@ pub fn run(input: &str) -> anyhow::Result<Vec<u64>> {
     // each line is a battery bank, each number from 1 to 9 is the joltage (???)
     let banks: Vec<Vec<u8>> = input.lines().map(parse_bank).collect::<Result<_, _>>()?;
 
-    let part1: u64 = banks.iter().map(|b| max_joltage_of_bank_part1(&b)).sum();
-    let part2: u64 = banks.iter().map(|b| max_joltage_of_bank_part2(&b)).sum();
+    let part1: u64 = banks.iter().map(|b| max_joltage_of_bank_part1(b)).sum();
+    let part2: u64 = banks.iter().map(|b| max_joltage_of_bank_part2(b)).sum();
     Ok(vec![part1, part2])
 }
 

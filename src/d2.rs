@@ -13,17 +13,18 @@ pub fn run(input: &str) -> anyhow::Result<Vec<u64>> {
     let mut sum_of_bogus_ids_part1 = 0u64;
     let mut sum_of_bogus_ids_part2 = 0u64;
 
-    let mut buf = String::with_capacity((u64::max_value().ilog10() + 1) as _);
+    let mut buf = String::with_capacity((u64::MAX.ilog10() + 1) as _);
 
     for n in ranges.into_iter().flatten() {
         write!(&mut buf, "{n}").unwrap(); // should never fail, string's capacity is enough too
         let bytes = buf.as_bytes(); // must be valid ascii, number
-        sum_of_bogus_ids_part1 += is_bogus_id_chunks(bytes, 2).then_some(n).unwrap_or(0);
-        let mut chunk_count_iter = (2..=bytes.len()).into_iter();
-        sum_of_bogus_ids_part2 += chunk_count_iter
-            .any(|cc| is_bogus_id_chunks(bytes, cc as usize))
-            .then_some(n)
-            .unwrap_or(0);
+        sum_of_bogus_ids_part1 += if is_bogus_id_chunks(bytes, 2) { n } else { 0 };
+        let mut chunk_count_iter = 2..=bytes.len();
+        sum_of_bogus_ids_part2 += if chunk_count_iter.any(|cc| is_bogus_id_chunks(bytes, cc)) {
+            n
+        } else {
+            0
+        };
         buf.clear();
     }
 
@@ -43,7 +44,7 @@ fn str_to_range(s: &str) -> anyhow::Result<RangeInclusive<u64>> {
 }
 
 fn is_bogus_id_chunks(n: &[u8], chunks: usize) -> bool {
-    if n.len() % chunks != 0 {
+    if !n.len().is_multiple_of(chunks) {
         return false;
     }
 
