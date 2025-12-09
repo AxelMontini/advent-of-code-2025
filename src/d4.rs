@@ -5,8 +5,7 @@ use crate::utils::AdjacentIdxIter;
 pub fn run(input_str: &str) -> anyhow::Result<Vec<u64>> {
     let mut input: Vec<u8> = input_str
         .lines()
-        .map(|c| c.as_bytes())
-        .flatten()
+        .flat_map(|c| c.as_bytes())
         .copied()
         .collect();
 
@@ -82,6 +81,6 @@ mod tests {
         let input = include_str!("../inputs/d4.test.txt");
 
         let out = super::run(input).unwrap();
-        assert_eq!(out, vec![13]);
+        assert_eq!(out, vec![13, 43]);
     }
 }
