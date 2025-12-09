@@ -27,17 +27,14 @@
           rustc = toolchain;
         }).buildRustPackage
           {
-            pname = "advent-of-code=2025e";
+            pname = "advent-of-code-2025";
             version = "0.1.0";
 
             src = ./.;
 
             cargoLock.lockFile = ./Cargo.lock;
             buildInputs = with pkgs; [ openssl ];
-            nativeBuildInputs = with pkgs; [
-              pkg-config
-              pkgs.llvmPackages.bintools
-            ];
+            nativeBuildInputs = with pkgs; [ pkg-config ];
           };
     });
 }
