@@ -1,7 +1,5 @@
-use std::str::FromStr;
-
 use anyhow::Context;
-use ascii::{AsAsciiStr, AsciiChar, AsciiStr};
+use ascii::{AsAsciiStr, AsciiChar};
 
 pub fn run(input: &str) -> anyhow::Result<Vec<u64>> {
     let input = input.as_ascii_str().context("input is not valid ascii")?;
@@ -29,7 +27,7 @@ pub fn run(input: &str) -> anyhow::Result<Vec<u64>> {
             .enumerate()
             .scan((0, false), |(pidx, g), c| {
                 let newg = c.1 != AsciiChar::Space;
-                *pidx += (*g > newg) as usize;
+                *pidx += (*g & !newg) as usize;
                 *g = newg;
                 println!("Char {:?}:{} ({}, {})", c.1, c.0, *g, *pidx);
                 Some((*g, *pidx, c))
@@ -130,5 +128,14 @@ impl Operator {
             Operator::Mult => a * b,
             Operator::Add => a + b,
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn sample() {
+        let input = include_str!("../inputs/d6.test.txt");
+        assert_eq!(super::run(input).unwrap(), vec![4277556, 3263827]);
     }
 }
